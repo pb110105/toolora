@@ -1,0 +1,25 @@
+import {describe,test,expect} from 'vitest';
+import {execute} from './logic';
+import {configs} from './config';
+import {tools} from '../../catalog/registry';
+const run=(id:string,v:Record<string,string>)=>execute(id,v);
+const success=(id:string,v:Record<string,string>,output:string)=>expect(run(id,v)).toEqual({ok:true,value:output});
+const error=(id:string,v:Record<string,string>,code:string)=>expect(run(id,v)).toEqual({ok:false,code});
+describe('Sprint A utilities',()=>{
+ test('all 13 configs match registry and run examples',()=>{expect(Object.keys(configs)).toHaveLength(13);for(const t of tools.filter(t=>t.mode==='utility')){const c=configs[t.id];expect(c).toBeDefined();expect(run(t.id,{...c.defaults,...c.example}).ok).toBe(true)}});
+ test('JSON validation',()=>{success('DEV-003',{input:'{"x":1}'},'Valid JSON.');error('DEV-003',{input:'{"x":}'},'INVALID');error('DEV-003',{input:''},'EMPTY')});
+ test('UTF-8 Base64 roundtrip including BOM and emoji',()=>{const input='\uFEFFChào 🌏';const enc=run('DEV-004',{input});expect(enc.ok).toBe(true);if(enc.ok)success('DEV-004',{input:enc.value,mode:'decode'},input)});
+ test('Base64 invalid padding/bits and binary',()=>{for(const input of ['a','A===','AB==','/w=='])error('DEV-004',{input,mode:'decode'},'INVALID');success('DEV-004',{input:'Y Q==\n',mode:'decode'},'a')});
+ test('URL component roundtrip and invalid sequence',()=>{success('DEV-005',{input:'a+b &'},'a%2Bb%20%26');success('DEV-005',{input:'a%2Bb%20%26',mode:'decode'},'a+b &');error('DEV-005',{input:'%ZZ',mode:'decode'},'INVALID')});
+ test('UUID format, version, variant and count',()=>{const r=run('DEV-006',{count:'100'});expect(r.ok).toBe(true);if(r.ok){const uuids=r.value.split('\n');expect(new Set(uuids).size).toBe(100);for(const u of uuids)expect(u).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/)}error('DEV-006',{count:'101'},'RANGE')});
+ test('word counter Unicode, line endings and empty',()=>{success('TXT-001',{input:'a 🌏\r\nb'},'Words (whitespace-separated): 3\nUnicode code points: 6\nCharacters without whitespace: 3\nLines: 2');expect(run('TXT-001',{input:''})).toMatchObject({ok:true,value:expect.stringContaining('Lines: 0')})});
+ test('case converter',()=>{success('TXT-002',{input:'xin CHÀO',mode:'title'},'Xin Chào');success('TXT-002',{input:'xin chào',mode:'upper'},'XIN CHÀO');success('TXT-002',{input:'ABC',mode:'lower'},'abc');success('TXT-002',{input:'hello. WORLD',mode:'sentence'},'Hello. World')});
+ test('dedup preserves order and optional case folding',()=>{success('TXT-003',{input:'a\r\nb\r\na\r\nA'},'a\nb\nA');success('TXT-003',{input:'a\nb\nA',mode:'ignore-case'},'a\nb')});
+ test('sort alphabetically, descending, natural numeric',()=>{success('TXT-004',{input:'c\na\nb'},'a\nb\nc');success('TXT-004',{input:'c\na\nb',mode:'desc'},'c\nb\na');success('TXT-004',{input:'a10\na2\na1',mode:'natural'},'a1\na2\na10')});
+ test('percentage modes and errors',()=>{success('CAL-001',{a:'20',b:'250',mode:'of'},'50');success('CAL-001',{a:'25',b:'100',mode:'share'},'25');success('CAL-001',{a:'100',b:'80',mode:'change'},'-20');error('CAL-001',{a:'0',b:'1',mode:'change'},'ZERO');error('CAL-001',{a:'',b:'1'},'INVALID')});
+ test('ratio simplification and solve',()=>{success('CAL-002',{a:'12',b:'18'},'2 : 3');success('CAL-002',{a:'12',b:'18',c:'24',mode:'solve'},'36');error('CAL-002',{a:'1.5',b:'2'},'INTEGER');error('CAL-002',{a:'0',b:'1'},'INVALID')});
+ test('date difference leap year, reverse, inclusive and invalid',()=>{success('CAL-003',{start:'2024-02-28',end:'2024-03-01'},'2');success('CAL-003',{start:'2024-03-01',end:'2024-02-28',mode:'inclusive'},'3');error('CAL-003',{start:'2023-02-29',end:'2023-03-01'},'INVALID')});
+ test('length conversions and invalid units',()=>{success('CON-001',{a:'1',from:'in',to:'mm'},'25.4');success('CON-001',{a:'1',from:'ft',to:'cm'},'30.48');error('CON-001',{a:'1',from:'kg',to:'mm'},'INVALID')});
+ test('mass conversion and negative values',()=>{success('CON-002',{a:'1',from:'lb',to:'kg'},'0.45359237');success('CON-002',{a:'16',from:'oz',to:'lb'},'1');error('CON-002',{a:'-1',from:'kg',to:'g'},'INVALID')});
+ test('processing limits',()=>{error('TXT-002',{input:'x'.repeat(1000001)},'LIMIT');error('DEV-005',{input:'🌏'.repeat(400000)},'LIMIT')});
+});

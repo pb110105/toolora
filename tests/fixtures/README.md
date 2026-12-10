@@ -1,0 +1,2 @@
+# Synthetic XLSX fixture
+cached-formula.xlsx was generated independently with ExcelJS 4.4.0 before the test-only dependency was removed. It contains two worksheets: Alpha (wrong) and Beta (id, score; 001, formula 1+1 with cached result 2). The fixture was verified with openpyxl 3.1.5 using data_only=True. No user data. Browser tests verify generated workbooks at OOXML level, asserting literal inline-string cells and absence of formula elements.

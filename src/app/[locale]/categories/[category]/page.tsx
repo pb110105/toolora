@@ -1,0 +1,4 @@
+import {pageMetadata} from '@/lib/seo';import {isLocale,categories,findCategory,tools} from '@/catalog/registry';import {notFound} from 'next/navigation';import {Directory} from '@/components/Directory';
+export const dynamicParams=false;export function generateStaticParams(){return categories.map(c=>({category:c[0]}))}
+export async function generateMetadata({params}:{params:Promise<{locale:string;category:string}>}){const {locale,category}=await params;const c=findCategory(category);return c&&isLocale(locale)?pageMetadata(locale,'categories/'+category,c[locale==='en'?1:2],locale==='vi'?'Khám phá công cụ '+c[2]+' trực tuyến của Toolora.':'Explore Toolora '+c[1]+' in your browser.',tools.some(t=>t.category===c[0])):{}}
+export default async function Page({params}:{params:Promise<{locale:string;category:string}>}){const {locale,category}=await params;if(!isLocale(locale)||!findCategory(category))notFound();return <Directory locale={locale} initialCategory={category}/>}
