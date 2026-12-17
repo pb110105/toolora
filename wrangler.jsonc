@@ -8,5 +8,12 @@
     "run_worker_first": ["/api/*"],
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "toolora-db",
+      "database_id": "40e55dc6-b81b-476c-aa04-901adbca4fd1"
+    }
+  ]
 }
