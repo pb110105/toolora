@@ -6,6 +6,7 @@ import {ToolCard} from '@/components/Directory';
 import {useWorkspace} from '@/components/AppShell';
 import {colorInfo,gradient,shadow,generatePassword,PASSWORD_SETS,renamedFiles,integer,sha256} from './logic';
 import {loadBitmap,processImage,MAX_IMAGE} from './media';
+import {BatchResize} from './BatchResize';
 const formats=[['image/png','PNG'],['image/jpeg','JPEG'],['image/webp','WebP']];
 const limit=30*1024*1024;
 const initial:Record<string,string>={input:'#3654A4',color:'#3654A4',color2:'#A6C9FF',angle:'45',kind:'linear',x:'0',y:'12',blur:'24',spread:'0',opacity:'25',inset:'false',length:'20',prefix:'toolora',start:'1',sizeMode:'pixels',percent:'50',width:'1',height:'1',format:'image/jpeg',quality:'75',flipX:'false',flipY:'false'};
@@ -64,5 +65,6 @@ export function StudioEditor({tool,locale}:{tool:Tool;locale:Locale}){
  {resultUrl&&<a className="secondary studio-download" download={name} href={resultUrl}>{tr('Download','Tải xuống')}</a>}
  </div></div><div className="actions"><button className="primary" type="submit" disabled={busy||(fileTool&&!files.length)}>{busy?tr('Processing…','Đang xử lý…'):tr('Run','Thực hiện')}</button><button className="secondary" type="button" disabled={busy} onClick={reset}>{tr('Reset','Đặt lại')}</button></div><p role="status" className={error?'error':'status'}>{message}</p>
  </form></section><p className="muted">{tr('Processed locally; inputs are not uploaded or stored.','Xử lý trên thiết bị; không tải lên hoặc lưu dữ liệu đầu vào.')} {media&&tr('Static raster output; metadata/animation removed. JPEG uses a white background.','Ảnh tĩnh; bỏ metadata/hoạt ảnh. JPEG dùng nền trắng.')}{id==='FIL-001'&&tr('Original files are unchanged; copies are downloaded in a ZIP.','Tệp gốc không đổi; tải bản sao trong ZIP.')}{id==='IMG-002'&&tr('Compression can increase size for already-optimized images.','Nén có thể tăng dung lượng với ảnh đã tối ưu.')}</p>
+ {id === 'IMG-001' && <BatchResize locale={locale}/>}
  <h2>{tr('Related tools','Công cụ liên quan')}</h2><div className="tool-grid">{tools.filter(t=>t.id!==id&&t.category===tool.category).map(t=><ToolCard key={t.id} tool={t} locale={locale}/>)}</div></>
 }
