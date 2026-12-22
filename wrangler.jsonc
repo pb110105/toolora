@@ -2,6 +2,7 @@
   "name": "toolora",
   "compatibility_date": "2026-12-10",
   "main": "./worker/index.js",
+  "keep_vars": true,
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",
