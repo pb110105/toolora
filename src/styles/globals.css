@@ -16,3 +16,115 @@
 
 /* Make breadcrumb links distinguishable without relying on color. */
 .breadcrumb a{text-decoration:underline;text-underline-offset:3px}
+
+/* ==================== AUTHENTICATION ==================== */
+
+.auth-button {
+  gap: 8px;
+  padding: 0 12px;
+  min-height: 42px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.auth-google {
+  font-size: 20px;
+  font-weight: 750;
+  color: var(--brand);
+}
+
+.auth-account {
+  position: relative;
+}
+
+.auth-account summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.auth-account summary::-webkit-details-marker {
+  display: none;
+}
+
+.auth-avatar {
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.auth-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(290px, 88vw);
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  z-index: 50;
+}
+
+.auth-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.auth-profile-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.auth-profile-info strong {
+  display: block;
+  font-size: 14px;
+}
+
+.auth-profile-info small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.auth-logout {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px 12px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: #dc3545;
+  font-weight: 600;
+}
+
+.auth-logout:hover {
+  background: var(--selected);
+}
+
+@media (max-width: 480px) {
+  .auth-label {
+    display: none;
+  }
+
+  .auth-button {
+    width: 42px;
+    padding: 0;
+  }
+
+  .auth-menu {
+    right: -75px;
+  }
+}
