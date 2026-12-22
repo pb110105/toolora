@@ -173,6 +173,7 @@ async function googleCallback(request, env) {
   }
 
   // Consume OAuth state exactly once.
+  console.log("AUTH_STEP_1");
   const pending = await env.DB.prepare(`
     DELETE FROM oauth_states
     WHERE state_hash = ?
@@ -197,7 +198,7 @@ async function googleCallback(request, env) {
       error: "Google login cancelled"
     }, 400, [clearOAuth]);
   }
-
+  console.log("AUTH_STEP_2");
   const tokenResponse = await fetch(
     "https://oauth2.googleapis.com/token",
     {
@@ -293,6 +294,7 @@ async function googleCallback(request, env) {
     : "";
 
   // Account and session changes are atomic.
+  console.log("AUTH_STEP_3");
   const results = await env.DB.batch([
     env.DB.prepare(`
       INSERT INTO guests (id)
@@ -356,7 +358,7 @@ async function googleCallback(request, env) {
         AND disabled_at IS NULL
     `).bind(sessionHash, SESSION_TTL, googleSub)
   ]);
-
+  console.log("AUTH_STEP_4");
   if (results[4].meta.changes !== 1) {
     return json({
       error: "Account unavailable"
