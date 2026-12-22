@@ -3,6 +3,13 @@
   "compatibility_date": "2026-12-10",
   "main": "./worker/index.js",
   "keep_vars": true,
+  "observability": {
+  "redact_query_string": true,
+  "logs": {
+    "enabled": true,
+    "invocation_logs": false
+  }
+},
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",
