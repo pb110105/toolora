@@ -203,7 +203,7 @@ async function googleCallback(request, env) {
     "https://oauth2.googleapis.com/token",
     {
       method: "POST",
-      redirect: "error",
+      redirect: "manual",
       headers: {
         "Content-Type": "application/x-www-form-urlencoded"
       },
