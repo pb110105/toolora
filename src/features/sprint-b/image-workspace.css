@@ -1,0 +1,300 @@
+.iw {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+    min-width: 0;
+}
+
+.iw [hidden] {
+    display: none !important;
+}
+
+/* Tiêu đề và thanh công cụ */
+
+.iw-head,
+.iw-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.iw-head {
+    justify-content: space-between;
+}
+
+.iw-head h1 {
+    font-size: 24px;
+    margin: 0;
+}
+
+.iw-mode {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+/* Các ô nhập thông số */
+
+.iw select,
+.iw input:not([type=file]):not([type=checkbox]) {
+    min-width: 0;
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    padding: 9px;
+    font: inherit;
+}
+
+.iw-mode select {
+    width: auto;
+}
+
+/* Bố cục chính */
+
+.iw-grid {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    gap: 12px;
+}
+
+.iw-preview,
+.iw-panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.iw-preview {
+    flex: 1;
+}
+
+/* Thanh công cụ bên trên */
+
+.iw-bar {
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.iw-bar .secondary,
+.iw-bar .primary {
+    font-size: 12px;
+    padding: 6px 9px;
+    min-height: 34px;
+}
+
+.iw-upload {
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.iw-upload input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 100%;
+    cursor: pointer;
+}
+
+.iw-upload:focus-within {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+}
+
+/* Canvas hiển thị ảnh */
+
+.iw-canvas {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+
+    background-color: var(--page);
+
+    background-image: conic-gradient(
+        var(--border) 25%,
+        transparent 0 50%,
+        var(--border) 0 75%,
+        transparent 0
+    );
+
+    background-size: 22px 22px;
+}
+
+.iw-stage {
+    display: flex;
+    min-width: 100%;
+    min-height: 100%;
+
+    width: max-content;
+    height: max-content;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 16px;
+}
+
+.iw-stage img {
+    display: block;
+    max-width: none;
+    flex: none;
+    object-fit: contain;
+}
+
+.iw-empty {
+    height: 100%;
+    min-height: 180px;
+
+    display: grid;
+    place-content: center;
+
+    text-align: center;
+    gap: 8px;
+
+    color: var(--muted);
+}
+
+/* Thông số ảnh phía dưới canvas */
+
+.iw-meta {
+    justify-content: space-between;
+
+    border: 0;
+    border-top: 1px solid var(--border);
+
+    font-size: 12px;
+}
+
+/* Bảng thông số bên phải */
+
+.iw-panel {
+    flex: 0 0 280px;
+}
+
+.iw-controls {
+    flex: 1;
+    overflow: auto;
+
+    padding: 14px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.iw-controls h2 {
+    font-size: 16px;
+    margin: 5px 0 0;
+
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+}
+
+.iw-field {
+    display: grid;
+    gap: 5px;
+    font-size: 13px;
+    min-width: 0;
+}
+
+.iw-two {
+    display: grid;
+    grid-template-columns: repeat(
+        2,
+        minmax(0, 1fr)
+    );
+    gap: 8px;
+}
+
+/* Nút áp dụng */
+
+.iw-apply {
+    border-top: 1px solid var(--border);
+    padding: 12px;
+}
+
+.iw-apply p {
+    font-size: 12px;
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.iw-apply button {
+    width: 100%;
+}
+
+/* Chế độ hàng loạt */
+
+.iw-batch {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+}
+
+/* Giữ workspace trong màn hình desktop */
+
+@media (min-width: 701px) {
+
+    .main-content:has(> .iw) {
+        height: calc(100dvh - 70px);
+
+        display: flex;
+        flex-direction: column;
+
+        padding: 16px;
+    }
+
+    .main-content:has(> .iw) > footer {
+        display: none;
+    }
+
+    .iw {
+        flex: 1;
+    }
+
+}
+
+/* Màn hình nhỏ */
+
+@media (max-width: 900px) {
+
+    .iw-panel {
+        flex-basis: 230px;
+    }
+
+}
+
+/* Điện thoại */
+
+@media (max-width: 700px) {
+
+    .iw-grid {
+        flex-direction: column;
+    }
+
+    .iw-canvas {
+        flex: none;
+        height: 45vh;
+    }
+
+    .iw-panel {
+        flex: auto;
+    }
+
+    .iw-batch {
+        overflow: visible;
+    }
+
+}
